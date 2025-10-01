@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engramis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        body.arabic {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #333;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 4rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffffff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-switch {
+            background: transparent;
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 0.5rem 1.5rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            background: #ffffff;
+            color: #0a0a0a;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 4rem;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            color: #999999;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            border: 3px solid #333;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(120%);
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 8rem 4rem;
+            text-align: center;
+            background: #111111;
+            border-top: 2px solid #333;
+            border-bottom: 2px solid #333;
+        }
+
+        .quote-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            max-width: 1200px;
+            margin: 0 auto;
+            line-height: 1.4;
+            letter-spacing: -1px;
+        }
+
+        .quote-subtext {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: #999999;
+        }
+
+        /* Chapters Section */
+        .chapters-section {
+            padding: 8rem 4rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            letter-spacing: -1px;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 0;
+            border: 2px solid #333;
+        }
+
+        .chapter-card {
+            background: #0a0a0a;
+            border: 1px solid #333;
+            padding: 3rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .chapter-card:hover::before {
+            left: 100%;
+        }
+
+        .chapter-card:hover {
+            background: #111111;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .chapter-number {
+            font-size: 0.9rem;
+            color: #666666;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .chapter-excerpt {
+            font-size: 1rem;
+            color: #aaaaaa;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .chapter-author {
+            font-size: 0.9rem;
+            color: #777777;
+            font-style: italic;
+        }
+
+        /* Featured Work */
+        .featured-section {
+            padding: 8rem 4rem;
+            background: #111111;
+            border-top: 2px solid #333;
+        }
+
+        .featured-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .featured-image {
+            height: 600px;
+            border: 3px solid #333;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: transform 0.6s ease;
+        }
+
+        .featured-image:hover img {
+            transform: scale(1.1);
+        }
+
+        .featured-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        .featured-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-note {
+            margin-top: 3rem;
+            padding: 2rem;
+            border-left: 4px solid #ffffff;
+            background: rgba(255,255,255,0.03);
+            font-style: italic;
+            color: #999999;
+        }
+
+        /* Circle Divider */
+        .circle-divider {
+            display: flex;
+            justify-content: center;
+            padding: 4rem 0;
+        }
+
+        .circle {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        .circle::before {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .hero-content,
+            .featured-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .quote-text {
+                font-size: 1.8rem;
+            }
+
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo" data-en="Engramis" data-ar="إنغراميس">Engramis</div>
+            <ul class="nav-links">
+                <li><a href="#home" data-en="HOME" data-ar="الرئيسية">HOME</a></li>
+                <li><a href="#chapters" data-en="CHAPTERS" data-ar="الفصول">CHAPTERS</a></li>
+                <li><button class="lang-switch" onclick="toggleLanguage()">العربية</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title" data-en="Engramis" data-ar="إنغراميس">Engramis</h1>
+                <p class="hero-description" data-en="In the late 23rd century, humanity had colonized hundreds of star systems, each colony connected to The Continuum, a quantum communication network that absorbed every particle of history, culture, and science, transmitting it across the network, The Continuum had become the paragon of accuracy, flawless and never losing a single piece of data.
+
+Then one day, entire stars began to vanish from memory, They still shone in the night sky, but their histories, colonies, and people had been erased from the Continuum, as if they had never existed, The remnants of civilizations had their histories obliterated, leaving behind silent traces and empty worlds with no record of those who once lived there.
+
+" data-ar="في أواخر القرن الثالث والعشرين، استوطن البشر مئات الأنظمة النجمية، وكل مستعمرة موصولة بـالاستمرارية، وهي شبكة اتصال كميّة تستوعب كل ذرة من التاريخ والثقافة والعلم، وتنقلها عبر الشبكة، وقد صارت الاستمرارية مثلاً أعلى للصواب، لم يضع لها بتّة خلل ولا فقدت لها بيانة 
+
+حتى يوماً ما، أخذت نجوم بأسرها تتبخر من الذاكرة، لا تزال تلمع في سماء الليل، لكن تواريخها ومستعمراتها وسكانها قد حٌذفت من الاستمرارية، كأن لم تكن قط، حفريات من الحضارات قد طمست ذكرها، تاركة وراءها آثاراً صامتة وعوالم خواء لا سجل لمن بها،
+
+.">
+                    In the late 23rd century, humanity had colonized hundreds of star systems, each colony connected to The Continuum, a quantum communication network that absorbed every particle of history, culture, and science, transmitting it across the network, The Continuum had become the paragon of accuracy, flawless and never losing a single piece of data.
+
+Then one day, entire stars began to vanish from memory, They still shone in the night sky, but their histories, colonies, and people had been erased from the Continuum, as if they had never existed, The remnants of civilizations had their histories obliterated, leaving behind silent traces and empty worlds with no record of those who once lived there.
+
+                </p>
+                <p class="hero-tagline" data-en="Reality is not what we see with our eyes, but what the Continuum preserves for us in our memory." data-ar="الواقع ليس ما نراه بأعيننا، بل ما تحتفظ به لنا شبكة الاستمرارية في ذاكرتنا.">Reality is not what we see with our eyes, but what the Continuum preserves for us in our memory.</p>
+            </div>
+            <div class="hero-image">
+                <img src="file:///Z:/cell.png" alt="Writing">
+            </div>
+        </div>
+    </section>
+
+    <section class="quote-section">
+        <p class="quote-text" data-en="Yuzuki" data-ar="يوزوكي">
+            Yuzuki
+        </p>
+        <p class="quote-subtext" data-en="A specialist investigator in cognitive neuroscience, an expert in tracing the hidden threads of consciousness and decoding lost memories, she is a member of a small elite team dedicated to monitoring anomalies in The Continuum.
+         She is sent to new investigation sites to uncover missing truths. Possessing a rare ability to detect remnants of memories, sensations, and sounds that should no longer exist, she is enigmatic and sought after for understanding the secrets of The Continuum." data-ar="محقِّقة متخصِّصة في علوم الأعصاب الإدراكي، خبيرة في تتبّع خيوط الوعي المخفيّة وفكّ شيفرات الذكريات الضائعة، عضوة في فرقةٍ نخبوية صغيرة مكرَّسة لرصد الشذوذات في شبكة الاستمرارية، وتُرسَل إلى أماكن مسح جديدة لاكتشاف الحقائق المفقودة.
+          تمتلك قدرة نادرة على التقاط بقايا الذكريات والأحاسيس والأصوات التي لم يعد ينبغي أن توجد، مما يجعلها شخصية غامضة وضرورية لفهم أسرار الاستمرارية.">A specialist investigator in cognitive neuroscience, an expert in tracing the hidden threads of consciousness and decoding lost memories, she is a member of a small elite team dedicated to monitoring anomalies in The Continuum. She is sent to new investigation sites to uncover missing truths.
+           Possessing a rare ability to detect remnants of memories, sensations, and sounds that should no longer exist, she is enigmatic and sought after for understanding the secrets of The Continuum.</p>
+    </section>
+    <div class="circle-divider">
+        <div class="circle"></div>
+    </div>
+
+    <section class="chapters-section" id="chapters">
+        <h2 class="section-title" data-en="Six Essential Chapters" data-ar="الفصول">Chapters</h2>
+        <div class="chapters-grid">
+            <div class="chapter-card fade-in">
+                <div class="chapter-number" data-en="prolouge" data-ar="المقدمة">prolouge</div>
+                <h3 class="chapter-title" data-en="Eryndis-9" data-ar="إيرينديس-9">Eryndis-9</h3>
+                <p class="chapter-excerpt" data-en="???" data-ar="???">   
+                </p>
+            </div>
+            <div class="chapter-card fade-in">
+                <div class="chapter-number" data-en="CHAPTER ONE" data-ar="الفصل الأول">CHAPTER ONE</div>
+                <h3 class="chapter-title" data-en="???" data-ar="???">???</h3>
+                <p class="chapter-excerpt" data-en="" data-ar="">
+                    
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section" id="about">
+        <div class="featured-content">
+            <div class="featured-image">
+                <img src="file:///Z:/memory%20fragment.jpg" alt="Author">
+            </div>
+            <div class="featured-text">
+                <h2 data-en="A Philosophy of Simplicity" data-ar="فلسفة البساطة">A Philosophy of Simplicity</h2>
+                <p data-en="This novel emerged from a belief that literature, like architecture, should strip away the ornamental to reveal essential truths. Each sentence is load-bearing. Every word serves a structural purpose." data-ar="ظهرت هذه الرواية من إيمان بأن الأدب، مثل الهندسة المعمارية، يجب أن يزيل الزخرفي ليكشف الحقائق الأساسية. كل جملة تحمل حملاً. كل كلمة تخدم غرضاً هيكلياً.">
+                    This novel emerged from a belief that literature, like architecture, should strip away the ornamental to reveal essential truths. Each sentence is load-bearing. Every word serves a structural purpose.
+                </p>
+                <p data-en="Written over three years, this work explores themes of identity, memory, and the structures we build to house our consciousness. It asks: what remains when everything decorative is removed?" data-ar="كُتب على مدى ثلاث سنوات، يستكشف هذا العمل موضوعات الهوية والذاكرة والبنى التي نبنيها لإيواء وعينا. يطرح السؤال: ماذا يبقى عندما يُزال كل شيء زخرفي؟">
+                    Written over three years, this work explores themes of identity, memory, and the structures we build to house our consciousness. It asks: what remains when everything decorative is removed?
+                </p>
+                <div class="featured-note" data-en="'The strongest stories are built on the simplest foundations. Like concrete, they harden over time, becoming permanent fixtures in the landscape of literature.' — Author Name" data-ar="'أقوى القصص تُبنى على أبسط الأسس. مثل الخرسانة، تتصلب مع الوقت، لتصبح تركيبات دائمة في مشهد الأدب.' — اسم الكاتب">
+                    "The strongest stories are built on the simplest foundations. Like concrete, they harden over time, becoming permanent fixtures in the landscape of literature." — Author Name
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Language toggle
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const button = document.querySelector('.lang-switch');
+            
+            if (currentLang === 'ar') {
+                document.body.classList.add('arabic');
+                button.textContent = 'English';
+            } else {
+                document.body.classList.remove('arabic');
+                button.textContent = 'العربية';
+            }
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+
+        // Smooth scroll with offset for fixed header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                const offset = 100;
+                const targetPosition = target.offsetTop - offset;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
